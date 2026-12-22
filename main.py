@@ -238,21 +238,24 @@ def porthole():
             rect(x - 9, y - 1, x + 9, y + 1, WHITE, 0.55)
             rect(x - 1, y - 9, x + 1, y + 9, WHITE, 0.55)
     # Earth: big blue limb filling the lower window
-    ex, ey, er = 770, 690, 395
+    ex, ey, er = 790, 765, 425
     circle(ex, ey, er, C("#1d6fd1"))
-    circle(ex - 60, ey - 70, er - 40, C("#2b8ae0"), 0.55)
-    land = C("#3fae6a")
-    for (x, y, rx, ry, d) in ((640, 470, 95, 42, -18), (800, 430, 80, 36, 12),
-                              (905, 520, 70, 44, 30), (700, 560, 60, 30, -8),
-                              (845, 610, 90, 40, -22)):
-        rellipse(x, y, rx, ry, d, land)
-        rellipse(x - 8, y - 8, rx * 0.7, ry * 0.65, d, C("#57c67f"))
-    for (x, y, rx, ry, d) in ((610, 430, 90, 20, -14), (790, 500, 110, 24, 8),
-                              (920, 450, 70, 18, 20), (690, 620, 100, 22, -6),
-                              (860, 560, 80, 18, 14)):
-        rellipse(x, y, rx, ry, d, WHITE, 0.75)   # clouds
-    arc(ex, ey, er - 4, 196, 344, 10, C("#8fe3ff"), 0.9)   # atmosphere rim
-    arc(ex, ey, er + 12, 205, 335, 22, C("#4db8ff"), 0.28)
+    circle(ex - 90, ey - 90, er - 60, C("#2b8ae0"), 0.5)
+    # continent masses: wide, low, muted, half-veiled by cloud
+    for (x, y, rx, ry, d) in ((652, 458, 66, 28, -16), (706, 486, 46, 22, 12),
+                              (620, 498, 34, 18, 28), (836, 436, 54, 22, 8),
+                              (892, 466, 40, 24, -22), (916, 516, 44, 22, 16),
+                              (748, 532, 52, 20, -8), (672, 544, 32, 15, 20)):
+        rellipse(x, y, rx, ry, d, C("#2f9e63"))
+        rellipse(x - 8, y - 7, rx * 0.66, ry * 0.62, d, C("#45b877"))
+        rellipse(x + rx * 0.3, y + 4, rx * 0.34, ry * 0.5, d, C("#c9b458"), 0.55)
+    for (x, y, rx, ry, d) in ((618, 414, 74, 13, -14), (796, 478, 92, 15, 8),
+                              (918, 424, 58, 12, 20), (700, 512, 80, 13, -6),
+                              (862, 540, 66, 12, 14)):
+        rellipse(x, y, rx, ry, d, WHITE, 0.55)   # wispy clouds
+    ellipse(ex + 330, ey - 40, 240, 420, C("#06122e"), 0.38)  # night terminator
+    arc(ex, ey, er - 3, 202, 338, 7, C("#8fe3ff"), 0.95)   # atmosphere rim
+    arc(ex, ey, er + 9, 212, 328, 16, C("#4db8ff"), 0.25)
     CLIP = None
     ring(cx, cy, 240, 7, INK)
     ring(cx, cy, 256, 5, C("#8fa3d4"))
@@ -307,9 +310,9 @@ def body():
     rect(358, 660, 426, 668, C("#8fe3ff"))
     rect(358, 674, 402, 680, C("#5a6b9c"))
     # mission patch
-    circle(300, 606, 30, INK)
-    circle(300, 606, 25, C("#d63a2f"))
-    text("K-9", 300, 607, 3.2, WHITE)
+    circle(392, 736, 31, INK)
+    circle(392, 736, 26, C("#d63a2f"))
+    text("K-9", 392, 737, 3.2, WHITE)
     # left arm waving for balance, orange paw
     capsule(272, 652, 168, 742, 44, INK)
     capsule(272, 652, 168, 742, 37, C("#eef2fa"))
@@ -323,11 +326,11 @@ def body():
 
 def head():
     # ears, tall and proud, inside the bubble
-    for (cx, cy, d) in ((282, 252, -16), (498, 238, 14)):
-        rellipse(cx, cy, 52, 104, d, INK)
-        rellipse(cx, cy, 45, 97, d, C("#e88b3a"))
-        rellipse(cx, cy + 14, 26, 66, d, C("#f2a65a"))
-        rellipse(cx, cy + 26, 15, 44, d, C("#f6b8a0"))
+    for (cx, cy, d) in ((288, 272, -16), (492, 260, 14)):
+        rellipse(cx, cy, 50, 90, d, INK)
+        rellipse(cx, cy, 43, 83, d, C("#e88b3a"))
+        rellipse(cx, cy + 12, 25, 56, d, C("#f2a65a"))
+        rellipse(cx, cy + 22, 14, 38, d, C("#f6b8a0"))
     # face
     ellipse(392, 398, 172, 148, INK)
     ellipse(392, 398, 165, 141, C("#f09a44"))
@@ -352,20 +355,19 @@ def head():
     ellipse(424, 518, 46, 34, INK)
     ellipse(424, 520, 39, 28, C("#7a2430"))
     ellipse(424, 536, 27, 15, C("#ff8fa3"))           # tongue
-    arc(376, 500, 26, 20, 130, 7, C("#b35f1d"))       # smile crease
 
 
 def helmet():
-    cx, cy, r = 392, 392, 212
+    cx, cy, r = 392, 390, 218
     circle(cx, cy, r, C("#bfe6ff"), 0.13)            # glass tint
     ring(cx, cy, r, 10, C("#d9ecff"), 0.95)
     ring(cx, cy, r + 6, 4, C("#7fb6e8"), 0.8)
     arc(cx, cy, r - 26, 168, 252, 16, WHITE, 0.75)    # glass highlight
     arc(cx, cy, r - 52, 196, 238, 9, WHITE, 0.5)
     # collar ring where bubble meets suit
-    rellipse(392, 592, 128, 34, 0, INK)
-    rellipse(392, 588, 121, 28, 0, C("#c3d2ee"))
-    rellipse(392, 584, 121, 20, 0, C("#e6eefc"))
+    rellipse(392, 594, 122, 25, 0, INK)
+    rellipse(392, 590, 115, 20, 0, C("#c3d2ee"))
+    rellipse(392, 586, 115, 14, 0, C("#e6eefc"))
     circle(300, 588, 10, C("#e8762d"))
     circle(484, 588, 10, C("#e8762d"))
     # antenna with a blinking ball -- and a noodle loop caught on it
@@ -392,7 +394,7 @@ def ramen():
     poly([(x + (6 if x > 729 else -6), y + (6 if y > 752 else -4)) for x, y in cup], INK)
     poly(cup, C("#d63a2f"))
     poly([(626, 716), (832, 716), (820, 792), (638, 792)], C("#fff4e6"))
-    text("RAMEN", 729, 754, 6.5, C("#d63a2f"))
+    text("RAMEN", 729, 754, 5.4, C("#d63a2f"))
     ellipse(729, 648, 117, 34, INK)                   # rim
     ellipse(729, 646, 110, 29, C("#fff4e6"))
     ellipse(729, 648, 96, 23, C("#e88b3a"))           # broth
@@ -403,9 +405,15 @@ def ramen():
         ellipse(x, y - 3, rx - 5, ry - 4, C("#ffd66e"))
     for (x, y) in ((688, 630), (740, 620), (788, 632)):
         arc(x, y, 20, 180, 360, 7, C("#e8b34b"))
-    # chopsticks from paw to the lifted clump
-    capsule(628, 540, 762, 606, 8, C("#8a5a2b"))
-    capsule(640, 566, 776, 624, 8, C("#a06a33"))
+    for (x, y) in ((706, 642), (762, 640)):
+        arc(x, y, 15, 0, 360, 6, C("#e8b34b"))
+    # THE slurp first (behind the sticks): clump -> ramen port, in an S
+    noodle((748, 598), (700, 498), (628, 442), (596, 478), 8)
+    # chopsticks from paw to the lifted clump, dark-outlined
+    capsule(620, 526, 772, 602, 10, INK)
+    capsule(620, 526, 772, 602, 6, C("#8a5a2b"))
+    capsule(650, 574, 786, 626, 10, INK)
+    capsule(650, 574, 786, 626, 6, C("#a06a33"))
     # paw gripping them
     circle(636, 554, 36, INK)
     circle(636, 554, 30, C("#e88b3a"))
@@ -417,9 +425,8 @@ def ramen():
     ellipse(768, 613, 34, 21, C("#ffd66e"))
     noodle((752, 632), (736, 676), (762, 690), (748, 648), 5)
     noodle((786, 630), (800, 672), (776, 692), (790, 650), 5)
-    # THE slurp: one endless strand, clump -> ramen port -> mouth
-    noodle((740, 600), (676, 540), (640, 520), (596, 478), 8)
-    noodle((596, 478), (540, 500), (492, 492), (452, 514), 8)
+    # ...and inside the helmet, port -> mouth
+    noodle((596, 478), (540, 502), (492, 492), (452, 514), 8)
     # escaped zero-G bits orbiting the cup
     circle(884, 560, 30, INK)                          # narutomaki slice
     circle(884, 560, 25, WHITE)
@@ -437,8 +444,8 @@ def ramen():
     for (x, y) in ((852, 470), (548, 884), (934, 760)):  # spring onion rings
         ring(x, y, 12, 7, C("#3fae6a"))
     # a stray noodle squiggle drifting top-left
-    noodle((96, 300), (160, 250), (120, 360), (196, 322), 6)
-    noodle((120, 430), (180, 400), (150, 480), (216, 452), 5)
+    noodle((62, 252), (122, 206), (96, 306), (158, 282), 6)
+    noodle((84, 512), (142, 484), (118, 556), (176, 536), 5)
 
 
 def foreground_sparkles():
